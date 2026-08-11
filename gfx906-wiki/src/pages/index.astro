@@ -1,0 +1,448 @@
+---
+import DefaultLayout from '../layouts/DefaultLayout.astro';
+
+const projects = [
+  { name: 'ML-gfx906', url: 'https://github.com/mixa3607/ML-gfx906', description: 'Comprehensive ML toolkit for GFX906 GPUs with ROCm support' },
+  { name: 'llama.cpp', url: 'https://github.com/ggml-org/llama.cpp', description: 'LLM inference framework with GFX906 optimizations' },
+  { name: 'vllm-gfx906', url: 'https://github.com/nlzy/vllm-gfx906', description: 'High-throughput LLM serving for GFX906' },
+  { name: 'triton-gfx906', url: 'https://github.com/nlzy/triton-gfx906', description: 'Triton compiler support for GFX906 architecture' },
+  { name: 'TheRock', url: 'https://github.com/ROCm/TheRock', description: 'ROCm distribution and packaging system' },
+  { name: 'Llaminar', url: 'https://github.com/Llaminar/llaminar', description: 'Optimized inference engine for AMD GPUs' },
+  { name: 'gfx906-setup', url: 'https://github.com/DKingAlpha/gfx906-setup', description: 'Setup scripts and configurations for GFX906' },
+  { name: 'wiki-gfx906', url: 'https://github.com/skyne98/wiki-gfx906', description: 'Community wiki and documentation' },
+];
+
+const faqs = [
+  {
+    question: 'What is GFX906?',
+    answer: 'GFX906 is the AMD GPU architecture codename for Vega 20, found in Radeon VII, MI50, and MI60 cards. These GPUs offer excellent price-to-performance for AI/ML workloads.'
+  },
+  {
+    question: 'Which ROCm version should I use?',
+    answer: 'ROCm 6.2+ is recommended for best GFX906 support. Check the installation guide for specific version compatibility and workarounds.'
+  },
+  {
+    question: 'Can I run LLMs on GFX906?',
+    answer: 'Yes! With llama.cpp, vllm, and other optimized frameworks, you can run various LLMs efficiently on GFX906 GPUs.'
+  },
+  {
+    question: 'What about cooling solutions?',
+    answer: 'Active cooling is essential. Check our cooling section for 3D printed shroud designs, fan controller setups, and thermal management tips.'
+  }
+];
+
+const hardware = [
+  { name: 'Radeon VII', vram: '16GB HBM2', tdp: '300W', notes: 'Consumer flagship, best value' },
+  { name: 'MI50', vram: '16GB/32GB HBM2', tdp: '300W', notes: 'Server grade, passive cooling' },
+  { name: 'MI60', vram: '32GB HBM2', tdp: '300W', notes: 'Highest VRAM option' }
+];
+---
+
+<DefaultLayout title="GFX906 Wiki - Home">
+  <section class="hero">
+    <h1>GFX906 Runtime Wiki</h1>
+    <p class="hero-subtitle">Your comprehensive resource for AMD GFX906 (Vega 20) GPU runtime information, tools, and community knowledge</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">174+</span>
+        <span class="stat-label">Projects Linked</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">36K+</span>
+        <span class="stat-label">Messages Analyzed</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">10</span>
+        <span class="stat-label">Channels Parsed</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Featured Projects</h2>
+    <div class="project-grid">
+      {projects.map(project => (
+        <a href={project.url} target="_blank" rel="noopener noreferrer" class="project-card">
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+          <span class="project-link">View on GitHub →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="installation" class="section">
+    <h2>Quick Start Guide</h2>
+    <div class="guide-card">
+      <h3>ROCm Installation</h3>
+      <ol class="steps">
+        <li>Ensure your system meets requirements (Linux recommended)</li>
+        <li>Add ROCm repository for your distribution</li>
+        <li>Install ROCm packages (version 6.2+ recommended)</li>
+        <li>Add user to <code>render</code> and <code>video</code> groups</li>
+        <li>Set environment variables for GFX906</li>
+      </ol>
+      <pre><code># Environment setup for GFX906
+export HSA_OVERRIDE_GFX_VERSION=9.0.0
+export ROCM_PATH=/opt/rocm</code></pre>
+      <p class="note">Note: Some applications may require additional patches or forks for optimal GFX906 support.</p>
+    </div>
+  </section>
+
+  <section id="hardware" class="section">
+    <h2>Supported Hardware</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>GPU Model</th>
+            <th>VRAM</th>
+            <th>TDP</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {hardware.map(hw => (
+            <tr>
+              <td><strong>{hw.name}</strong></td>
+              <td>{hw.vram}</td>
+              <td>{hw.tdp}</td>
+              <td>{hw.notes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cooling" class="section">
+    <h2>Cooling Solutions</h2>
+    <div class="content-grid">
+      <div class="info-card">
+        <h3>Active Cooling</h3>
+        <p>MI50/MI60 cards come with passive cooling and require active airflow solutions:</p>
+        <ul>
+          <li>3D printed shrouds with high-static pressure fans</li>
+          <li>Custom fan controllers (PWM or USB-based)</li>
+          <li>Server chassis with forced airflow</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Recommended Tools</h3>
+        <ul>
+          <li><a href="https://github.com/markusressel/fan2go" target="_blank">fan2go</a> - Advanced fan control</li>
+          <li><a href="https://github.com/codifryed/coolercontrol" target="_blank">CoolerControl</a> - GUI fan management</li>
+          <li><a href="https://github.com/sparky8512/usb-pwm-fan" target="_blank">USB PWM Fan Controller</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      {faqs.map(faq => (
+        <details class="faq-item">
+          <summary>{faq.question}</summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section id="resources" class="section">
+    <h2>Additional Resources</h2>
+    <div class="resource-links">
+      <a href="https://rocm.docs.amd.com/" target="_blank" rel="noopener noreferrer" class="resource-link">
+        <span class="resource-icon">📚</span>
+        <div>
+          <strong>Official ROCm Documentation</strong>
+          <p>AMD's official ROCm guides and API references</p>
+        </div>
+      </a>
+      <a href="https://github.com/ROCm/ROCm" target="_blank" rel="noopener noreferrer" class="resource-link">
+        <span class="resource-icon">🔧</span>
+        <div>
+          <strong>ROCm GitHub Organization</strong>
+          <p>Source code, issues, and community discussions</p>
+        </div>
+      </a>
+      <a href="https://www.reddit.com/r/LocalLLaMA/" target="_blank" rel="noopener noreferrer" class="resource-link">
+        <span class="resource-icon">💬</span>
+        <div>
+          <strong>Community Forums</strong>
+          <p>Discussions on LocalLLaMA and AMD GPU subreddits</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</DefaultLayout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: radial-gradient(ellipse at top, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+    margin: -2rem -2rem 3rem -2rem;
+  }
+  
+  .hero h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    animation: gradient-shift 5s ease infinite;
+    background-size: 200% 200%;
+  }
+  
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+  }
+  
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  
+  .stat {
+    text-align: center;
+  }
+  
+  .stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .stat-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+  
+  .section {
+    margin-bottom: 4rem;
+  }
+  
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow);
+  }
+  
+  .project-card h3 {
+    color: var(--accent-secondary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .project-card p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+  
+  .project-link {
+    color: var(--accent-primary);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  
+  .guide-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+  }
+  
+  .steps {
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+    color: var(--text-secondary);
+  }
+  
+  .steps li {
+    margin-bottom: 0.75rem;
+  }
+  
+  .note {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 3px solid var(--accent-primary);
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+    margin-top: 1.5rem;
+  }
+  
+  .table-container {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  th {
+    background: var(--bg-secondary);
+    font-weight: 600;
+    color: var(--accent-secondary);
+  }
+  
+  tr:last-child td {
+    border-bottom: none;
+  }
+  
+  tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  
+  .info-card ul {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+    color: var(--text-secondary);
+  }
+  
+  .info-card li {
+    margin-bottom: 0.5rem;
+  }
+  
+  .faq-list {
+    margin-top: 1.5rem;
+  }
+  
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  
+  .faq-item summary {
+    padding: 1.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--accent-secondary);
+    transition: transform 0.3s ease;
+  }
+  
+  .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+  
+  .faq-item p {
+    padding: 0 1.25rem 1.25rem 1.25rem;
+    color: var(--text-secondary);
+  }
+  
+  .resource-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  
+  .resource-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .resource-link:hover {
+    border-color: var(--accent-secondary);
+    transform: translateX(8px);
+  }
+  
+  .resource-icon {
+    font-size: 2rem;
+  }
+  
+  .resource-link strong {
+    display: block;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .resource-link p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+</style>
