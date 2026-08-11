@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GFX906 Wiki - Runtime Information & Resources</title>
+    <style>
+        :root { --bg-primary: #0f0f13; --bg-secondary: #1a1a24; --text-primary: #f0f0f5; --text-secondary: #a0a0b0; --accent-blue: #5865F2; --accent-green: #3ba55c; --border-color: #303040; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, var(--bg-primary), #1a1a2e); color: var(--text-primary); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        header { text-align: center; padding: 3rem 0; border-bottom: 2px solid var(--border-color); margin-bottom: 3rem; }
+        h1 { font-size: 3rem; background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 2rem 0; }
+        nav a { padding: 0.75rem 1.5rem; background: var(--bg-secondary); border-radius: 8px; color: var(--text-primary); text-decoration: none; border: 1px solid var(--border-color); }
+        nav a:hover { background: var(--accent-blue); }
+        section { background: var(--bg-secondary); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border: 1px solid var(--border-color); }
+        h2 { color: var(--accent-blue); margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+        .project-card { background: #252532; border-radius: 8px; padding: 1.5rem; border: 1px solid var(--border-color); }
+        .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.4); }
+        .project-card h4 { color: var(--accent-green); margin-bottom: 0.5rem; }
+        .project-card a { color: var(--accent-blue); word-break: break-all; }
+        code { background: var(--bg-primary); padding: 0.2rem 0.5rem; border-radius: 4px; font-family: monospace; color: var(--accent-green); }
+        pre { background: var(--bg-primary); padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+        .tip-box { background: rgba(59,165,92,0.1); border: 1px solid var(--accent-green); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .warning-box { background: rgba(230,126,34,0.1); border: 1px solid #e67e22; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+        .faq-item { background: #252532; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; border-left: 4px solid var(--accent-blue); }
+        ul { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        a { color: var(--accent-blue); text-decoration: none; }
+        footer { text-align: center; padding: 2rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); margin-top: 3rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header><h1>GFX906 Wiki</h1><p style="color:var(--text-secondary)">Runtime Information for Radeon VII / MI50 / MI60</p></header>
+        <nav><a href="#projects">Projects</a><a href="#installation">Installation</a><a href="#faq">FAQ</a><a href="#cooling">Cooling</a><a href="#resources">Resources</a></nav>
+        
+        <section id="projects"><h2>Featured Projects</h2><div class="project-grid">
+            <div class="project-card"><h4>ML-gfx906 by mixa3607</h4><a href="https://github.com/mixa3607/ML-gfx906">github.com/mixa3607/ML-gfx906</a><p>Ready-to-use builds for llama.cpp, vLLM, ComfyUI for gfx906</p></div>
+            <div class="project-card"><h4>mx-llama.cpp</h4><a href="https://github.com/mxxm-t/mx-llama.cpp">github.com/mxxm-t/mx-llama.cpp</a><p>Active llama.cpp fork for GFX906 optimization</p></div>
+            <div class="project-card"><h4>llaminar</h4><a href="https://github.com/Llaminar/llaminar">github.com/Llaminar/llaminar</a><p>Greenfield LLM inference engine in C++</p></div>
+            <div class="project-card"><h4>llama.cpp-gfx906</h4><a href="https://github.com/iacopPBK/llama.cpp-gfx906">github.com/iacopPBK/llama.cpp-gfx906</a><p>Optimized llama.cpp fork with continuous support</p></div>
+            <div class="project-card"><h4>ROCm Docs</h4><a href="https://rocm.docs.amd.com/">rocm.docs.amd.com</a><p>Official AMD ROCm documentation</p></div>
+        </div></section>
+        
+        <section id="installation"><h2>Installation Guide</h2>
+            <div class="tip-box"><strong>ROCm Versions:</strong> Stable: 5.7.1 | Last official: 6.3.3 | 6.4+ needs workaround</div>
+            <h3>Ubuntu 24.04 (ROCm 7.0)</h3>
+            <pre><code>sudo usermod -aG render,video $LOGNAME
+wget https://repo.radeon.com/amdgpu-install/7.0.2/ubuntu/noble/amdgpu-install_7.0.2.70002-1_all.deb
+sudo apt install ./amdgpu-install*.deb && sudo apt update
+sudo apt install linux-headers-$(uname -r) linux-modules-extra-$(uname -r) amdgpu-dkms rocm</code></pre>
+            <div class="warning-box"><strong>ROCm 6.4+ Workaround:</strong> Copy gfx906 rocblas libs from Arch package before reboot</div>
+        </section>
+        
+        <section id="faq"><h2>FAQ</h2>
+            <div class="faq-item"><strong>Q: What is gfx906?</strong><br>A: LLVM target for GCN 5.1: Radeon VII, Pro VII, MI50, MI60</div>
+            <div class="faq-item"><strong>Q: Supported ROCm versions?</strong><br>A: 5.7.1 (stable), 6.3.3 (last official), 6.4+ (with workaround)</div>
+            <div class="faq-item"><strong>Q: Quiet server hardware?</strong><br>A: Use tower coolers, 140mm fans, or 3D-printed shrouds with 80mm high-CFM fans</div>
+        </section>
+        
+        <section id="cooling"><h2>Cooling Solutions</h2>
+            <ul><li>Avoid 40mm fans - too noisy</li><li>Tower coolers for quiet operation</li><li>140mm fans for VRM/RAM cooling</li><li>Open air rigs for testing</li></ul>
+            <h3>3D Printed Designs</h3>
+            <ul><li><a href="https://www.thingiverse.com/thing:7386220">80mm Fan Adapter for Dual MI50</a></li><li><a href="https://www.printables.com/model/1801425">2x120mm Fan PCIe Intake Plenum</a></li></ul>
+            <p><strong>Materials:</strong> ASA-GF, ABS, or ASA for heat resistance</p>
+        </section>
+        
+        <section id="hardware"><h2>Hardware</h2>
+            <ul><li>Radeon VII - 16GB HBM2</li><li>Radeon Pro VII - 16GB HBM2</li><li>MI50 - 16GB/32GB HBM2</li><li>MI60 - 16GB HBM2</li></ul>
+            <p>Vega 20, 7nm, HBM2, ~180-300W TDP, PCIe 4.0</p>
+        </section>
+        
+        <section id="resources"><h2>Resources</h2>
+        </section>
+        
+        <footer><p>Community-maintained wiki | Last updated: December 2025</p><p><a href="https://github.com/skyne98/wiki-gfx906">Contribute on GitHub</a></p></footer>
+    </div>
+</body>
+</html>
