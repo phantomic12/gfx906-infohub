@@ -13,14 +13,17 @@ A modern, aesthetically pleasing wiki for AMD GFX906 (Vega 20) GPU runtime infor
 ## Structure
 
 ```
-gfx906-wiki/
+.
 ├── src/
 │   ├── layouts/
 │   │   ├── BaseLayout.astro      # Base HTML layout
 │   │   └── DefaultLayout.astro   # Main layout with navbar & styles
 │   └── pages/
 │       └── index.astro           # Homepage with all content
-├── public/                        # Static assets
+├── public/
+│   └── CNAME                     # Custom domain (gfx906.wiki)
+├── .github/workflows/
+│   └── deploy.yml                # GitHub Pages deployment
 ├── astro.config.mjs              # Astro configuration
 └── package.json                  # Dependencies
 ```
@@ -38,8 +41,6 @@ The site includes information parsed from Discord HTML exports:
 ## Installation
 
 ```bash
-cd gfx906-wiki
-
 # Install dependencies
 npm install
 
@@ -60,14 +61,20 @@ npm run preview
 
 ## Deployment
 
-The site can be deployed to any static hosting service:
+This site is automatically built and deployed to **GitHub Pages** via the
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) GitHub Actions workflow
+whenever changes are pushed to the `main` branch. The published site uses the
+custom domain **[gfx906.wiki](https://gfx906.wiki)** (configured via `public/CNAME`).
 
-- **Netlify**: Connect your repo and deploy
-- **Vercel**: Import project and deploy
-- **GitHub Pages**: Build and push to gh-pages branch
-- **Cloudflare Pages**: Direct deployment from Git
+To build and preview locally:
 
-After building (`npm run build`), the static files will be in the `dist/` directory.
+```bash
+npm run build      # output in dist/
+npm run preview    # preview the production build
+```
+
+You can also deploy to Netlify, Vercel, or Cloudflare Pages by pointing them at
+the `dist/` output directory.
 
 ## Content Sources
 
