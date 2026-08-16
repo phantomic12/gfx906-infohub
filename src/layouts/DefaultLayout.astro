@@ -6,20 +6,21 @@ interface Props {
 }
 
 const { title } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={title}>
   <nav class="navbar">
     <div class="nav-brand">
-      <a href="/">GFX906 Wiki</a>
+      <a href={base}>GFX906 Wiki</a>
     </div>
     <ul class="nav-links">
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/#installation">Installation</a></li>
-      <li><a href="/#hardware">Hardware</a></li>
-      <li><a href="/#cooling">Cooling</a></li>
-      <li><a href="/#faq">FAQ</a></li>
-      <li><a href="/#resources">Resources</a></li>
+      <li><a href={`${base}#projects`}>Projects</a></li>
+      <li><a href={`${base}#installation`}>Installation</a></li>
+      <li><a href={`${base}#hardware`}>Hardware</a></li>
+      <li><a href={`${base}#cooling`}>Cooling</a></li>
+      <li><a href={`${base}#faq`}>FAQ</a></li>
+      <li><a href={`${base}#resources`}>Resources</a></li>
     </ul>
   </nav>
   

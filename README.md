@@ -21,7 +21,7 @@ A modern, aesthetically pleasing wiki for AMD GFX906 (Vega 20) GPU runtime infor
 │   └── pages/
 │       └── index.astro           # Homepage with all content
 ├── public/
-│   └── CNAME                     # Custom domain (gfx906.wiki)
+│   └── favicon.svg               # Site favicon
 ├── .github/workflows/
 │   └── deploy.yml                # GitHub Pages deployment
 ├── astro.config.mjs              # Astro configuration
@@ -63,8 +63,9 @@ npm run preview
 
 This site is automatically built and deployed to **GitHub Pages** via the
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) GitHub Actions workflow
-whenever changes are pushed to the `main` branch. The published site uses the
-custom domain **[gfx906.wiki](https://gfx906.wiki)** (configured via `public/CNAME`).
+whenever changes are pushed to the `main` branch. It is published at:
+
+**https://phantomic12.github.io/gfx906-infohub/**
 
 To build and preview locally:
 
